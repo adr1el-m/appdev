@@ -344,7 +344,7 @@
         banner.classList.remove("hidden");
         banner.classList.add("is-demo");
         banner.innerHTML =
-          '<div class="visitor-banner-copy"><span class="visitor-pill">Demo Session</span><span>Signed in as <b>Elena Bautista</b> (<code>demo@guroup.example</code>). All uploads, collections, and endorsements are live.</span></div><div class="visitor-banner-actions"><a class="button button-outline" href="/register">Create Your Own Account</a></div>';
+          `<div class="visitor-banner-copy"><span class="visitor-pill">Demo Session</span><span>Signed in as <b>${esc(state.session.profile?.name || "Elena Bautista")}</b> (<code>${esc(state.session.account.email)}</code>). All uploads, collections, and endorsements are live.</span></div><div class="visitor-banner-actions"><a class="button button-outline" href="/register">Create Your Own Account</a></div>`;
       } else {
         banner.classList.add("hidden");
         banner.innerHTML = "";

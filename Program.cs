@@ -79,6 +79,9 @@ app.Use(async (context, next) =>
     await next();
 });
 await Bootstrap.Initialize(app.Services, app.Environment.ContentRootPath, app.Configuration);
+app.MapGet("/resources", () => Results.Redirect("/staffroom#resources"));
+app.MapGet("/forums", () => Results.Redirect("/staffroom#forum"));
+app.MapGet("/map", () => Results.Redirect("/staffroom#map"));
 app.MapRazorPages();
 Api.Map(app);
 app.Run();

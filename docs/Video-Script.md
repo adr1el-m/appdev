@@ -11,16 +11,16 @@ Read the spoken paragraphs, including the quoted lines. The italic cues and brac
 | 01:45–03:25 | Harvey L. Buenaventura | 3–5 | Responsibilities and coordination |
 | 03:25–06:30 | Timothy Gabriel Morales | 6–10 | Agile planning, development and testing |
 | 06:30–09:50 | Sean Andrew M. Nevado | 11–15 | Sprint 6, deployment challenges and C# examples |
-| 09:50–19:10 | Adriel M. Magalona | 16–20 | Live teacher workflow and audience question |
-| 19:10–20:00 | Dean James G. Salvacion | 21 | Questions and closing |
+| 09:50–19:10 | Adriel M. Magalona | 16–20 | Live teacher workflow and viewer prompt |
+| 19:10–20:00 | Dean James G. Salvacion | 21 | Live demo invitation and closing |
 
 ### Rehearsal
 
-Target 20:00 before open Q&A. At 125 words per minute, the 2,091 spoken words take about 16:44. The remaining 3:16 covers screen changes, reading time, the sign-in and preview, and audience pauses. These are rehearsal estimates. Time a complete run and adjust pauses at the handoffs. Start Adriel’s demo at 09:50 and return to Dean at 19:10.
+Target 20:00 total video runtime. At 125 words per minute, the 2,102 spoken words take about 16:49. The remaining 3:11 covers screen changes, reading time, the sign-in and preview, and brief viewer pauses. These are rehearsal estimates. Time a complete run and adjust pauses at the handoffs. Start Adriel’s demo at 09:50 and return to Dean at 19:10.
 
 Before recording, keep the host Mac awake and online. Open a fresh guest window. Check [the lesson](https://guroup.adrielmagalona.com/resources/r7), teacher sign-in, the TXT preview, [Central Luzon in the atlas](https://guroup.adrielmagalona.com/map) and [the linked discussion](https://guroup.adrielmagalona.com/discussions/t4). Return to a guest session before starting. If the public tunnel drops, use http://127.0.0.1:5189 on the host Mac. If the app is unavailable, identify slides 16–20 as recorded screenshots and continue from them.
 
-Keep the audience in guest mode while Adriel uses the shared demo account. Ask viewers to compare the two answers before revealing the helpful one. Avoid entering personal information or uploading student work.
+Record in a clean browser window with no personal tabs visible. Leave a brief beat so viewers can compare the two answers before revealing the helpful one. Avoid entering personal information or uploading student work.
 
 ### Criteria for the final rehearsal
 
@@ -28,7 +28,7 @@ Keep the audience in guest mode while Adriel uses the shared demo account. Ask v
 - **Content and organization (20%)** — Keep the five sections in the course outline’s order. Show the C# examples in PlatformStore.cs and Api.cs before demonstrating their effect.
 - **Teamwork (20%)** — Use the five named roles and story 33 to show how shared acceptance criteria helped two members test ownership.
 - **Presentation (40%)** — Check every handoff, eye contact, pace, screen legibility and the guest-to-teacher transition in a complete run.
-- **Audience impact (5%)** — Give classmates time to choose an assessment, invite questions, then return to the opening example.
+- **Audience impact (5%)** — Give viewers a beat to choose an assessment, invite them to try the live demo site, then return to the opening example.
 
 ## Dean James G. Salvacion
 
@@ -38,7 +38,7 @@ Keep the audience in guest mode while Adriel uses the shared demo account. Ask v
 
 > **[Look directly at the camera]**
 >
-> Good day, Sir, and good day to our classmates. I’m Dean Salvacion from Group 4. Our project is GuroUP, a shared online staffroom for Filipino teachers.
+> Good day, Sir. I’m Dean Salvacion from Group 4. Our project is GuroUP, a shared online staffroom for Filipino teachers.
 
 How would you teach forces and motion to 55 students without a laboratory? A teacher searching online might find dozens of activities. The difficult part is knowing which ones will work with the time, equipment, and space available.
 
@@ -74,7 +74,7 @@ Adriel worked on finding, uploading, and downloading resources. Sean handled dis
 
 We used Azure DevOps to coordinate those assignments. Here’s story 33, assigned to Adriel. A teacher needs to update a document they’ve shared. My part was to check who had permission to make that change.
 
-We put the expected behavior in the acceptance criteria and recorded the test results in the comments. That gave everyone reviewing the feature the same test to repeat.
+We discussed edge cases in our sprint check-ins, put the expected behavior in the acceptance criteria, and recorded our test results in the comments. That gave everyone reviewing the feature the same test to repeat.
 
 ### 02:46 · Slide 5
 
@@ -104,7 +104,7 @@ We implemented the feature in C# with ASP.NET Core and SQLite. We compared the a
 
 ### 04:33 · Slide 7
 
-*Show the Active row. Give the audience time to locate story 20.*
+*Show the Active row. Give the viewer time to locate story 20.*
 
 In Sprint 2, six of seven stories are resolved. The exception is story 20, which I’m responsible for. It concerns recommendations based on regional activity.
 
@@ -194,7 +194,7 @@ Suppose both tabs opened revision three. The first save advances the record to r
 
 > **[Look directly at the camera]**
 >
-> I’m Adriel Magalona. GuroUP is now live. You can scan the QR code or visit guroup.adrielmagalona.com to follow along.
+> I’m Adriel Magalona. GuroUP is live right now. You can pause the video to scan the QR code or visit guroup.adrielmagalona.com to explore it yourself.
 
 I’ll start with Dean’s example. We’re preparing a Grade 7 science lesson on forces and motion for 55 students. We have no laboratory, so our first decision is whether we can run the activity with ordinary classroom materials.
 
@@ -210,7 +210,7 @@ The grade level matches our class. The activity works offline, uses local materi
 
 ### 11:30 · Slide 17
 
-*Show Sign in to download. Select 1-Click Demo Sign-In inside the lesson. Point to the account banner. Reopen the lesson if needed.*
+*Point to Sign in to download, then close the reader (or click 1-Click Demo Sign-In on the top visitor banner) so the Demo Session banner with Elena Bautista and demo@guroup.example is clearly visible. Reopen Zero-lab physics.*
 
 Now look at the document area. I can read the description, but the button asks me to sign in before I download the file. What do you expect to change when I sign in?
 
@@ -264,7 +264,7 @@ These are sample records. As Timothy explained, the figures describe activity on
 
 ### 17:25 · Slide 20
 
-*Open Community Forums → Solved. Open “Best low-print formative checks for 55-student sections?” Show the resource link, both replies, Helpful answer, Upvote and Follow. Pause for the audience to compare the replies.*
+*Open Community Forums → Solved. Open “Best low-print formative checks for 55-student sections?” Show the resource link, both replies, Helpful answer, Upvote and Follow. Leave a brief beat for the viewer to compare the replies.*
 
 We have a lesson and a list of materials. We still need a way to check what 55 students have learned without printing individual quizzes.
 
@@ -276,7 +276,7 @@ One teacher suggests checking a few notebooks each day until everyone has receiv
 >
 > With two minutes left, which would you choose for this class, a notebook check or a quick vote? What would your choice tell you?
 
-*Pause for five seconds. For a live delivery, acknowledge one short response. Return to the two answers.*
+*Leave a two-second beat for the viewer to consider both options, then return to the two answers.*
 
 A quick vote would help me identify a concept to revisit. To understand how individual students reached their answers, I’d review their notebooks.
 
@@ -292,11 +292,11 @@ Teachers can upvote the discussion. The person who asked the question chooses th
 
 ### 19:10 · Slide 21
 
-*Return to Dean, then hold the closing QR code through the invitation. Begin open Q&A after the timed presentation.*
+*Return to Dean, then hold the closing QR code on screen through the invitation and final line.*
 
 > **[Look directly at the camera]**
 >
-> We welcome your questions. Which part of the application would you like us to revisit during the discussion?
+> You can explore GuroUP anytime at guroup.adrielmagalona.com using the demo teacher account, and we welcome any feedback or questions you may have.
 
 We began with a teacher preparing for 55 students without a laboratory. We now have a list of supplies for eleven groups, a procedure they can follow, and two ways to check what they learned. Both suggestions will still be available when another teacher opens the discussion.
 

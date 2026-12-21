@@ -2,7 +2,7 @@
 
 > **[Look directly at the camera]**
 >
-> Good day, Sir, and good day to our classmates. I’m Dean Salvacion from Group 4. Our project is GuroUP, a shared online staffroom for Filipino teachers.
+> Good day, Sir. I’m Dean Salvacion from Group 4. Our project is GuroUP, a shared online staffroom for Filipino teachers.
 
 How would you teach forces and motion to 55 students without a laboratory? A teacher searching online might find dozens of activities. The difficult part is knowing which ones will work with the time, equipment, and space available.
 
@@ -26,7 +26,7 @@ Adriel worked on finding, uploading, and downloading resources. Sean handled dis
 
 We used Azure DevOps to coordinate those assignments. Here’s story 33, assigned to Adriel. A teacher needs to update a document they’ve shared. My part was to check who had permission to make that change.
 
-We put the expected behavior in the acceptance criteria and recorded the test results in the comments. That gave everyone reviewing the feature the same test to repeat.
+We discussed edge cases in our sprint check-ins, put the expected behavior in the acceptance criteria, and recorded our test results in the comments. That gave everyone reviewing the feature the same test to repeat.
 
 The My contributions screen is the first place to check ownership. We went one step further and sent an edit directly to the API from another account. That let us verify the permission check independently of the buttons visible on screen.
 
@@ -98,7 +98,7 @@ Suppose both tabs opened revision three. The first save advances the record to r
 
 > **[Look directly at the camera]**
 >
-> I’m Adriel Magalona. GuroUP is now live. You can scan the QR code or visit guroup.adrielmagalona.com to follow along.
+> I’m Adriel Magalona. GuroUP is live right now. You can pause the video to scan the QR code or visit guroup.adrielmagalona.com to explore it yourself.
 
 I’ll start with Dean’s example. We’re preparing a Grade 7 science lesson on forces and motion for 55 students. We have no laboratory, so our first decision is whether we can run the activity with ordinary classroom materials.
 
@@ -166,7 +166,7 @@ Teachers can upvote the discussion. The person who asked the question chooses th
 
 > **[Look directly at the camera]**
 >
-> We welcome your questions. Which part of the application would you like us to revisit during the discussion?
+> You can explore GuroUP anytime at guroup.adrielmagalona.com using the demo teacher account, and we welcome any feedback or questions you may have.
 
 We began with a teacher preparing for 55 students without a laboratory. We now have a list of supplies for eleven groups, a procedure they can follow, and two ways to check what they learned. Both suggestions will still be available when another teacher opens the discussion.
 
