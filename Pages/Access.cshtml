@@ -1,0 +1,104 @@
+@page "/login"
+@{
+    var register = Request.Path == "/register";
+}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@(register ? "Create Educator Account" : "Teacher Login") | GuroUP</title>
+  <link rel="icon" href="/guroup-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/welcome.css">
+  <link rel="stylesheet" href="/css/access.css">
+  <script src="/js/welcome.js" defer></script>
+  <script src="/js/access.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="site-header wrap">
+      <a class="wordmark" href="/" aria-label="GuroUP home">
+        <img src="/guroup-mark.svg" width="36" height="36" alt="">
+        <span>GuroUP</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/staffroom">Staffroom</a>
+        <a href="/staffroom#resources">Resource Library</a>
+        <a href="/staffroom#map">Regional Atlas</a>
+        <button type="button" id="landing-theme" aria-pressed="false">Dark mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="access-main wrap">
+    <div class="access-shell @(register ? "is-register" : "is-login")">
+      <section class="access-card" aria-labelledby="access-title">
+        <span class="eyebrow">@(register ? "JOIN THE NATIONAL STAFFROOM" : "EDUCATOR WORKSPACE")</span>
+        <h1 id="access-title">@(register ? "Create your educator account" : "Welcome back, teacher")</h1>
+        <p class="access-subtitle">@(register ? "Publish classroom resources, save collections, and join regional peer conversations." : "Sign in to upload resources, endorse materials, and collaborate across regions.")</p>
+
+        <form id="access-form" data-mode="@(register ? "register" : "login")">
+          @if (register)
+          {
+            <label>Your full name<input name="name" autocomplete="name" maxlength="140" placeholder="e.g., Clarissa Dizon" required></label>
+            <label>School or organization<input name="school" autocomplete="organization" maxlength="140" placeholder="e.g., Pampanga High School" required></label>
+            <label>Philippine region<select name="region" id="access-region" required><option value="">Choose your region</option></select></label>
+          }
+          <label>Email address<input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@school.edu.ph" required></label>
+          <label>
+            Password
+            <div class="password-wrap">
+              <input type="password" name="password" id="access-password" autocomplete="@(register ? "new-password" : "current-password")" minlength="@(register ? 10 : 1)" maxlength="128" placeholder="@(register ? "Create a strong password" : "Enter your password")" required>
+              <button type="button" class="toggle-password" id="toggle-password" aria-label="Show password">Show</button>
+            </div>
+          </label>
+          @if (register)
+          {
+            <ul class="pwd-checklist" id="pwd-checklist" aria-live="polite">
+              <li data-rule="len">At least 10 characters</li>
+              <li data-rule="upper">One uppercase letter</li>
+              <li data-rule="lower">One lowercase letter</li>
+              <li data-rule="digit">One number</li>
+              <li data-rule="symbol">One symbol (!@@#$...)</li>
+            </ul>
+          }
+          <p id="access-error" role="alert" hidden></p>
+          <button class="button primary button-lg" type="submit">@(register ? "Create Educator Account" : "Sign In to Staffroom")</button>
+        </form>
+
+        <div class="access-switch">
+          <p>@(register ? "Already have an account?" : "New to GuroUP?")</p>
+          <a href="@(register ? "/login" : "/register")">@(register ? "Sign in instead" : "Register as an educator →")</a>
+        </div>
+      </section>
+
+      @if (!register)
+      {
+        <aside class="demo-panel" aria-labelledby="demo-panel-title">
+          <span class="demo-badge">Visitor &amp; Evaluator Quick Access</span>
+          <h2 id="demo-panel-title">Try the live teacher demo</h2>
+          <p>Explore GuroUP immediately with a pre-configured Filipino educator account — upload drafts, save reading collections, endorse resources, and join discussions.</p>
+          <div class="demo-credentials">
+            <div>
+              <span>Demo Email</span>
+              <strong>demo@guroup.example</strong>
+            </div>
+            <div>
+              <span>Demo Password</span>
+              <strong>GuroUPDemo!2026</strong>
+            </div>
+          </div>
+          <div class="demo-actions">
+            <button class="button accent button-lg" type="button" id="instant-demo-login">1-Click Demo Sign-In</button>
+            <button class="button secondary" type="button" id="use-demo-account">Fill Credentials Only</button>
+          </div>
+          <p class="demo-footnote">Shared demonstration account · You can also browse the <a href="/staffroom">Staffroom as a guest</a> without signing in.</p>
+        </aside>
+      }
+    </div>
+  </main>
+</body>
+</html>

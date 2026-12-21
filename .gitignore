@@ -5,3 +5,9 @@ obj/
 .DS_Store
 App_Data/platform.json
 .playwright-mcp/
+
+App_Data/*.db*
+App_Data/files/
+App_Data/backups/
+App_Data/bootstrap-admin.txt
+tmp/

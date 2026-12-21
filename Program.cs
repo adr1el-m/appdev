@@ -1,76 +1,84 @@
+using Microsoft.AspNetCore.Antiforgery;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using Microsoft.AspNetCore.Http.Features;
+using Microsoft.AspNetCore.StaticFiles;
+using System.Threading.RateLimiting;
 using System.Text.Json;
 using StarLink;
-using System.Security.Claims;
-using System.Security.Cryptography;
-using System.Text;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.StaticFiles;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddRazorPages();
-builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options => { options.Cookie.Name = "starlink.admin"; options.Cookie.HttpOnly = true; options.Cookie.SameSite = SameSiteMode.Strict; options.SlidingExpiration = true; options.ExpireTimeSpan = TimeSpan.FromHours(4); });
+var dataRoot = Path.GetFullPath(Environment.GetEnvironmentVariable("STARLINK_DATA_DIR") ?? Path.Combine(builder.Environment.ContentRootPath, "App_Data"));
+Directory.CreateDirectory(dataRoot);
+builder.Services.AddSingleton(new WorkspacePaths(dataRoot));
+builder.Services.AddDbContext<AppDb>(o => o.UseSqlite($"Data Source={Path.Combine(dataRoot, "starlink.db")};Default Timeout=30"));
+builder.Services.AddIdentity<Account, IdentityRole>(o =>
+{
+    o.User.RequireUniqueEmail = true;
+    o.Password.RequiredLength = 10;
+    o.Lockout.MaxFailedAccessAttempts = 5;
+    o.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(10);
+}).AddEntityFrameworkStores<AppDb>().AddDefaultTokenProviders();
+builder.Services.ConfigureApplicationCookie(o =>
+{
+    o.Cookie.Name = "starlink.session.v2";
+    o.Cookie.HttpOnly = true;
+    o.Cookie.SameSite = SameSiteMode.Strict;
+    o.ExpireTimeSpan = TimeSpan.FromHours(8);
+    o.SlidingExpiration = true;
+    o.Events.OnRedirectToLogin = c => { c.Response.StatusCode = 401; return Task.CompletedTask; };
+    o.Events.OnRedirectToAccessDenied = c => { c.Response.StatusCode = 403; return Task.CompletedTask; };
+});
+builder.Services.AddAntiforgery(o => { o.HeaderName = "X-CSRF-TOKEN"; o.Cookie.Name = "starlink.csrf"; o.Cookie.SameSite = SameSiteMode.Strict; });
+builder.Services.Configure<FormOptions>(o => o.MultipartBodyLengthLimit = 11 * 1024 * 1024);
+builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 11 * 1024 * 1024);
 builder.Services.AddAuthorization();
-builder.Services.AddSingleton<PlatformStore>();
+builder.Services.AddRazorPages(options =>
+{
+    options.Conventions.AddPageRoute("/Access", "/register");
+    options.Conventions.AddPageRoute("/Index", "/resources/{id}");
+    options.Conventions.AddPageRoute("/Index", "/discussions/{id}");
+    options.Conventions.AddPageRoute("/Index", "/educators/{id}");
+});
+builder.Services.AddRateLimiter(o =>
+{
+    o.RejectionStatusCode = 429;
+    o.AddPolicy("auth", context => RateLimitPartition.GetFixedWindowLimiter(context.Connection.RemoteIpAddress?.ToString() ?? "local", _ => new FixedWindowRateLimiterOptions { PermitLimit = 30, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+});
 var app = builder.Build();
-var fileTypes = new FileExtensionContentTypeProvider();
-fileTypes.Mappings[".geojson"] = "application/geo+json";
-app.UseStaticFiles(new StaticFileOptions { ContentTypeProvider = fileTypes });
+app.Use(async (context, next) =>
+{
+    try { await next(); }
+    catch (DbUpdateConcurrencyException) { context.Response.StatusCode = 409; await context.Response.WriteAsJsonAsync(new { message = "This item changed in another session. Reload it before saving." }); }
+    catch (BadHttpRequestException e) { context.Response.StatusCode = e.StatusCode; await context.Response.WriteAsJsonAsync(new { message = "The request is invalid or exceeds the upload limit." }); }
+    catch (InvalidDataException) { context.Response.StatusCode = 400; await context.Response.WriteAsJsonAsync(new { message = "The supplied file or form is invalid." }); }
+    catch (DbUpdateException e) when (e.InnerException is Microsoft.Data.Sqlite.SqliteException { SqliteErrorCode: 19 }) { context.Response.StatusCode = 409; await context.Response.WriteAsJsonAsync(new { message = "This change conflicts with an existing record. Reload and try again." }); }
+});
+app.Use(async (context, next) =>
+{
+    context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+    context.Response.Headers["Referrer-Policy"] = "same-origin";
+    context.Response.Headers["X-Frame-Options"] = "SAMEORIGIN";
+    if (context.Request.Path.StartsWithSegments("/api")) context.Response.Headers.CacheControl = "no-store";
+    await next();
+});
+var types = new FileExtensionContentTypeProvider(); types.Mappings[".geojson"] = "application/geo+json";
+app.UseStaticFiles(new StaticFileOptions { ContentTypeProvider = types });
 app.UseRouting();
+app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
+app.Use(async (context, next) =>
+{
+    if (context.Request.Path.StartsWithSegments("/api") && !HttpMethods.IsGet(context.Request.Method) && !HttpMethods.IsHead(context.Request.Method))
+    {
+        try { await context.RequestServices.GetRequiredService<IAntiforgery>().ValidateRequestAsync(context); }
+        catch (AntiforgeryValidationException) { context.Response.StatusCode = 400; await context.Response.WriteAsJsonAsync(new { message = "Your session form token expired. Refresh the page and try again." }); return; }
+    }
+    await next();
+});
+await Bootstrap.Initialize(app.Services, app.Environment.ContentRootPath, app.Configuration);
 app.MapRazorPages();
-app.MapGet("/api/data", async (PlatformStore store) => Results.Json(await store.ReadAsync()));
-app.MapPost("/api/profile", async (ProfileInput input, PlatformStore store) =>
-{
-    if (string.IsNullOrWhiteSpace(input.Name) || string.IsNullOrWhiteSpace(input.Region) || string.IsNullOrWhiteSpace(input.School))
-        return Results.BadRequest(new { message = "Name, school, and region are required." });
-    var data = await store.ReadAsync();
-    var profile = data.Profiles.FirstOrDefault(p => p.Id == "you");
-    if (profile is null) return Results.NotFound();
-    profile.Name = input.Name.Trim(); profile.School = input.School.Trim(); profile.Region = input.Region.Trim(); profile.Subject = input.Subject.Trim(); profile.Bio = input.Bio.Trim();
-    await store.WriteAsync(data); return Results.Json(profile);
-});
-app.MapPost("/api/resources", async (ResourceInput input, PlatformStore store) =>
-{
-    if (string.IsNullOrWhiteSpace(input.Title) || string.IsNullOrWhiteSpace(input.Subject) || string.IsNullOrWhiteSpace(input.Region))
-        return Results.BadRequest(new { message = "Title, subject, and region are required." });
-    var data = await store.ReadAsync();
-    var item = new Resource { Id = Guid.NewGuid().ToString("N"), Title = input.Title.Trim(), Subject = input.Subject.Trim(), Region = input.Region.Trim(), Type = string.IsNullOrWhiteSpace(input.Type) ? "Teaching resource" : input.Type.Trim(), Author = data.Profiles.First(p => p.Id == "you").Name, Summary = input.Summary.Trim(), CreatedAt = DateTimeOffset.UtcNow };
-    data.Resources.Insert(0, item); await store.WriteAsync(data); return Results.Json(item, statusCode: 201);
-});
-app.MapPost("/api/topics", async (TopicInput input, PlatformStore store) =>
-{
-    if (string.IsNullOrWhiteSpace(input.Title) || string.IsNullOrWhiteSpace(input.Body) || string.IsNullOrWhiteSpace(input.Region))
-        return Results.BadRequest(new { message = "Title, message, and region are required." });
-    var data = await store.ReadAsync();
-    var topic = new Topic { Id = Guid.NewGuid().ToString("N"), Title = input.Title.Trim(), Body = input.Body.Trim(), Region = input.Region.Trim(), Author = data.Profiles.First(p => p.Id == "you").Name, CreatedAt = DateTimeOffset.UtcNow };
-    data.Topics.Insert(0, topic); await store.WriteAsync(data); return Results.Json(topic, statusCode: 201);
-});
-app.MapPost("/api/topics/{id}/replies", async (string id, ReplyInput input, PlatformStore store) =>
-{
-    if (string.IsNullOrWhiteSpace(input.Body)) return Results.BadRequest(new { message = "Write a reply first." });
-    var data = await store.ReadAsync(); var topic = data.Topics.FirstOrDefault(t => t.Id == id);
-    if (topic is null) return Results.NotFound();
-    topic.Replies.Add(new Reply { Id = Guid.NewGuid().ToString("N"), Author = data.Profiles.First(p => p.Id == "you").Name, Body = input.Body.Trim(), CreatedAt = DateTimeOffset.UtcNow });
-    await store.WriteAsync(data); return Results.Json(topic);
-});
-var adminPasscode = builder.Configuration["Admin:Passcode"] ?? Environment.GetEnvironmentVariable("STARLINK_ADMIN_PASSCODE") ?? "demo-admin";
-app.MapPost("/api/admin/login", async (AdminLoginInput input, HttpContext context) =>
-{
-    var submitted = Encoding.UTF8.GetBytes(input.Passcode ?? ""); var expected = Encoding.UTF8.GetBytes(adminPasscode);
-    if (submitted.Length != expected.Length || !CryptographicOperations.FixedTimeEquals(submitted, expected)) return Results.Unauthorized();
-    var identity = new ClaimsIdentity([new Claim(ClaimTypes.Name, "STAR-LINK Demo Admin"), new Claim(ClaimTypes.Role, "Admin")], CookieAuthenticationDefaults.AuthenticationScheme);
-    await context.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity));
-    return Results.Ok(new { authenticated = true });
-});
-app.MapPost("/api/admin/logout", async (HttpContext context) => { await context.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme); return Results.Ok(new { authenticated = false }); });
-app.MapGet("/api/admin/summary", async (PlatformStore store) =>
-{
-    var data = await store.ReadAsync();
-    var byRegion = data.Profiles.GroupBy(p => p.Region).ToDictionary(g => g.Key, g => g.Count());
-    var subjectCounts = data.Resources.GroupBy(r => r.Subject).ToDictionary(g => g.Key, g => g.Count());
-    return Results.Json(new { educatorCount = data.Profiles.Count, resourceCount = data.Resources.Count, replyCount = data.Topics.Sum(t => t.Replies.Count), regions = byRegion.Count, byRegion, subjectCounts, topics = data.Topics.Count });
-}).RequireAuthorization(policy => policy.RequireRole("Admin"));
-app.MapGet("/api/health", () => Results.Ok(new { status = "ok", app = "STAR-LINK Sprint Hub" }));
+Api.Map(app);
 app.Run();

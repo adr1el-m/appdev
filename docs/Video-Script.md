@@ -20,6 +20,8 @@ Target 20:00 before open Q&A. At 125 words per minute, the 2,091 spoken words ta
 
 Before recording, keep the host Mac awake and online. Open a fresh guest window. Check [the lesson](https://guroup.adrielmagalona.com/resources/r7), teacher sign-in, the TXT preview, [Central Luzon in the atlas](https://guroup.adrielmagalona.com/map) and [the linked discussion](https://guroup.adrielmagalona.com/discussions/t4). Return to a guest session before starting. If the public tunnel drops, use http://127.0.0.1:5189 on the host Mac. If the app is unavailable, identify slides 16–20 as recorded screenshots and continue from them.
 
+Keep the audience in guest mode while Adriel uses the shared demo account. Ask viewers to compare the two answers before revealing the helpful one. Avoid entering personal information or uploading student work.
+
 ### Criteria for the final rehearsal
 
 - **Creativity (15%)** — Follow one classroom problem from the opening through the live lesson and two assessment choices.
@@ -76,7 +78,7 @@ We put the expected behavior in the acceptance criteria and recorded the test re
 
 ### 02:46 · Slide 5
 
-*Show My contributions. Allow a short pause before the handoff.*
+*Open the workspace menu → My contributions. Allow a short pause before the handoff.*
 
 The My contributions screen is the first place to check ownership. We went one step further and sent an edit directly to the API from another account. That let us verify the permission check independently of the buttons visible on screen.
 
@@ -228,7 +230,7 @@ Here’s the list for one group. It calls for three bottle caps, one rubber band
 
 Each group compares how far a cap travels when the rubber band is stretched two, four, and six centimeters. They repeat the trials with two caps stacked together. The final question asks what happened to the distance when the mass changed. I’ll come back to that question when we open the discussion.
 
-*Close the preview. Point to Download document. Bookmark only if unsaved. Show Saved resources, refresh, and reopen the collection.*
+*Close the preview. Point to Download document. Bookmark only if unsaved. Open the workspace menu → Saved resources. Refresh, then use the same menu to reopen the collection. If the lesson is already saved, leave it in place.*
 
 I can download a copy in advance if the classroom has limited internet access. I can also keep the lesson in a collection. Here it is under Saved resources.
 
@@ -236,7 +238,7 @@ I’ll refresh the page and open the collection again. The lesson is still there
 
 ### 14:20 · Slide 18
 
-*Open Share a resource. Enter “Force and Motion — Exit Ticket”. Point to requirements, attachment and draft controls. Close without saving or publishing on the shared account. Show My contributions.*
+*Open Share a resource. Enter “Force and Motion — Exit Ticket”. Point to requirements, attachment and draft controls. Close without saving or publishing on the shared account. Open the workspace menu → My contributions.*
 
 Now let’s look at the author’s side. Suppose I’ve used this activity and written a short assessment for the end of class. I can share that assessment with other teachers.
 
@@ -250,7 +252,7 @@ Saving a colleague’s resource gives me a reference to their published file. On
 
 ### 16:00 · Slide 19
 
-*Open Search everything, enter “bottle caps” and show the result. Close search. Open Regional Map and select Central Luzon. Switch from Resources to Discussions to Educators.*
+*Open Search everything, enter “bottle caps” and show the result. Press Escape to close search. If Chrome only clears the text, press Escape again. Open Regional Map and select Central Luzon. Switch from Resources to Discussions to Educators.*
 
 To find the lesson again from another page, I can use Search everything. I only remember part of the title, so I’ll enter bottle caps. The matching lesson appears without my having to repeat the library filters.
 
