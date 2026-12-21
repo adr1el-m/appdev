@@ -1,22 +1,22 @@
 # GuroUP | Final project presentation
-## COMP 019 · Group 4 · 15-minute recording guide
+## COMP 019 · Group 4 · 20-minute recording guide
 
 [Reading copy](Script-Only.md) · [Slides](https://papers.adrielmagalona.com/presentations/guroup-final.pdf) · [Live application](https://guroup.adrielmagalona.com/)
 
-Read the spoken paragraphs, including the quoted lines. The italic cues and bracketed directions are silent. Look into the lens for the opening and closing of each section. Show the slides or application during the remaining lines. Keep the code and controls visible.
+Read the spoken paragraphs, including the quoted lines. The italic cues and bracketed directions are silent. Look into the lens for the opening and closing of each section. Frame each presenter at eye level. Cut from the opening camera lines to the slides or application, then return to the presenter for the handoff. Keep the code and controls visible. Speak more slowly over the C# examples and pause before revealing each demo result.
 
 | Recording time | Presenter | Slides | Focus |
 |---|---|---|---|
-| 00:00–01:15 | Dean James G. Salvacion | 1–2 | Classroom problem, project name and goals |
-| 01:15–02:35 | Harvey L. Buenaventura | 3–5 | Responsibilities and coordination |
-| 02:35–04:40 | Timothy Gabriel Morales | 6–10 | Agile planning, development and testing |
-| 04:40–07:05 | Sean Andrew M. Nevado | 11–15 | Sprint 6, deployment challenges and C# examples |
-| 07:05–14:34 | Adriel M. Magalona | 16–20 | Live teacher workflow and audience question |
-| 14:34–15:00 | Dean James G. Salvacion | 21 | Questions and closing |
+| 00:00–01:45 | Dean James G. Salvacion | 1–2 | Classroom problem, project name and goals |
+| 01:45–03:25 | Harvey L. Buenaventura | 3–5 | Responsibilities and coordination |
+| 03:25–06:30 | Timothy Gabriel Morales | 6–10 | Agile planning, development and testing |
+| 06:30–09:50 | Sean Andrew M. Nevado | 11–15 | Sprint 6, deployment challenges and C# examples |
+| 09:50–19:10 | Adriel M. Magalona | 16–20 | Live teacher workflow and audience question |
+| 19:10–20:00 | Dean James G. Salvacion | 21 | Questions and closing |
 
 ### Rehearsal
 
-The 1,597 spoken words take about 12 minutes and 47 seconds at 125 words per minute. Use the remaining time for screen changes, sign-in, preview loading and audience pauses. Rehearse with a stopwatch. Speak more slowly over code and pause after the question on slide 20. Leave open Q&A outside the timed recording.
+Target 20:00 before open Q&A. At 125 words per minute, the 2,091 spoken words take about 16:44. The remaining 3:16 covers screen changes, reading time, the sign-in and preview, and audience pauses. These are rehearsal estimates. Time a complete run and adjust pauses at the handoffs. Start Adriel’s demo at 09:50 and return to Dean at 19:10.
 
 Before recording, keep the host Mac awake and online. Open a fresh guest window. Check [the lesson](https://guroup.adrielmagalona.com/resources/r7), teacher sign-in, the TXT preview, [Central Luzon in the atlas](https://guroup.adrielmagalona.com/map) and [the linked discussion](https://guroup.adrielmagalona.com/discussions/t4). Return to a guest session before starting. If the public tunnel drops, use http://127.0.0.1:5189 on the host Mac. If the app is unavailable, identify slides 16–20 as recorded screenshots and continue from them.
 
@@ -40,11 +40,15 @@ Before recording, keep the host Mac awake and online. Open a fresh guest window.
 
 How would you teach forces and motion to 55 students without a laboratory? A teacher searching online might find dozens of activities. The difficult part is knowing which ones will work with the time, equipment, and space available.
 
-### 00:35 · Slide 2
+Can eleven groups run the activity with the supplies they have? How will the teacher check what each group understood?
+
+### 00:46 · Slide 2
 
 *Point to the arrow above the book, then the three readings of the name.*
 
 Our name has three meanings. “Guro Up” refers to progress in teaching, represented by the upward arrow above the book. It also sounds like “grow up,” because teachers grow professionally by learning from one another. And “Guro App” describes who we designed it for. Guro means teacher in Filipino.
+
+In GuroUP, the teacher who finds a lesson can also see the questions other educators have asked about it. Keeping that discussion with the resource means the next reader can use the advice even if the original author is unavailable.
 
 > **[Look directly at the camera]**
 >
@@ -52,7 +56,7 @@ Our name has three meanings. “Guro Up” refers to progress in teaching, repre
 
 ## Harvey L. Buenaventura
 
-### 01:15 · Slide 3
+### 01:45 · Slide 3
 
 *Show the five assignments. Point to the two areas involved in an upload.*
 
@@ -62,7 +66,7 @@ Our name has three meanings. “Guro Up” refers to progress in teaching, repre
 
 Adriel worked on finding, uploading, and downloading resources. Sean handled discussions and moderation. Dean worked on the regional map, and Timothy handled analytics and reports.
 
-### 01:42 · Slide 4
+### 02:11 · Slide 4
 
 *Enlarge the Azure capture. Point to the owner, acceptance criteria and verification notes for story 33.*
 
@@ -70,17 +74,19 @@ We used Azure DevOps to coordinate those assignments. Here’s story 33, assigne
 
 We put the expected behavior in the acceptance criteria and recorded the test results in the comments. That gave everyone reviewing the feature the same test to repeat.
 
-### 02:17 · Slide 5
+### 02:46 · Slide 5
 
 *Show My contributions. Allow a short pause before the handoff.*
 
+The My contributions screen is the first place to check ownership. We went one step further and sent an edit directly to the API from another account. That let us verify the permission check independently of the buttons visible on screen.
+
 > **[Look directly at the camera]**
 >
-> We checked both sides. The author’s edit survived a reload, and the server rejected an edit from a second account. Timothy will explain how we built those checks into our sprints.
+> We checked both sides. The author’s edit survived a reload, and the server rejected the second account’s request. Timothy will explain how we built those checks into our sprints.
 
 ## Timothy Gabriel Morales
 
-### 02:35 · Slide 6
+### 03:25 · Slide 6
 
 *Follow the upload example through requirements, design, implementation, testing and deployment.*
 
@@ -90,9 +96,11 @@ We put the expected behavior in the acceptance criteria and recorded the test re
 
 For example, what should other teachers see while an author revises a published lesson? We decided that readers should keep access to the current version. That requirement led us to store the working draft separately.
 
+We treated that decision as an acceptance criterion. If a teacher corrected the instructions in a draft, a reader following the original link should still see the published instructions. Only after the author publishes the revision should the reader see the change.
+
 We implemented the feature in C# with ASP.NET Core and SQLite. We compared the author’s view with a reader’s view, then checked the published lesson through the deployed site.
 
-### 03:21 · Slide 7
+### 04:33 · Slide 7
 
 *Show the Active row. Give the audience time to locate story 20.*
 
@@ -100,29 +108,35 @@ In Sprint 2, six of seven stories are resolved. The exception is story 20, which
 
 A region with few posts may simply have fewer registered teachers. We can report participation, but we need more evidence to recommend where schools need support. That’s why the story remains active.
 
-### 03:52 · Slide 8
+### 05:05 · Slide 8
 
 *Point to combined filters and regional counts.*
 
 In Sprint 3, we made searches more precise. A teacher could combine science, Central Luzon, and a particular resource type. We also addressed how the dashboard should appear when there are no records.
 
-### 04:10 · Slide 9
+The other stories covered profile validation, discussion tags, and regional counts.
+
+### 05:30 · Slide 9
 
 *Show the download and report stories.*
 
 Sprint 4 covered downloads, profile permissions, regional filters, participation summaries, and the option to report inappropriate content.
 
-### 04:20 · Slide 10
+After a teacher flags a reply, the administrator needs to see the content and the reason for the report. That brings us to Sprint 5.
+
+### 05:54 · Slide 10
 
 *Show the decision and export rows before cutting back to Timothy.*
 
+Sprint 5 also covered upload management, keyboard navigation on the map, and CSV exports. To test the export permissions, we downloaded a report as an administrator, signed out, and repeated the request.
+
 > **[Look directly at the camera]**
 >
-> In Sprint 5, administrators could record a decision on each report. We also confirmed that signing out blocked further report downloads. Sean will cover our final sprint and the code behind these features.
+> In Sprint 5, administrators could record a decision on each report. The server also blocked the report download after sign-out. Sean will cover our final sprint and the code behind these features.
 
 ## Sean Andrew M. Nevado
 
-### 04:40 · Slide 11
+### 06:30 · Slide 11
 
 *Show the Sprint 6 summary and the demo banner. Keep the status labels visible.*
 
@@ -132,7 +146,9 @@ Sprint 4 covered downloads, profile permissions, regional filters, participation
 
 Adriel’s four stories covered validation, demo access, engagement tools, quick search, and the regional atlas. Across Sprints 2 through 6, Azure DevOps lists 25 resolved stories and one active story.
 
-### 05:07 · Slide 12
+Story 37 gave reviewers access to a demo teacher account. Story 38 added the Solved filter we’ll use later.
+
+### 07:08 · Slide 12
 
 *Distinguish the two failure cases. Pause on the test result.*
 
@@ -142,23 +158,27 @@ Second, our public link returned a 502 error when the temporary tunnel expired. 
 
 We also ran 105 API checks on a separate test database. All 105 passed.
 
-### 05:55 · Slide 13
+### 07:59 · Slide 13
 
 *Point to IdentityUser and CreatedAt in PlatformStore.cs.*
 
 Our first example of object-oriented programming is inheritance. Account inherits from IdentityUser, so it already has an ID and email address. We added CreatedAt to record when the account was created.
 
-### 06:13 · Slide 14
+### 08:19 · Slide 14
 
 *Trace the three conditions in Api.cs. Stress the additional file requirement.*
 
 For encapsulation, look at CanRead. This method holds the rule shared by the lesson and file handlers. It checks whether the resource is published, the user owns it, or the user is an administrator. Opening the file also requires a signed-in account.
 
-### 06:36 · Slide 15
+That distinction matters if a teacher sends a colleague a link. The colleague can read the published description immediately. When they request the attachment, the application checks their sign-in status as well.
+
+### 09:00 · Slide 15
 
 *Point to override and IsConcurrencyToken. Return to camera for the prediction.*
 
 For polymorphism, Entity Framework calls our AppDb version of OnModelCreating. The override lets us configure Revision as a concurrency token. That helps detect the conflicting edits we saw earlier.
+
+Suppose both tabs opened revision three. The first save advances the record to revision four. The second tab still has revision three, so the server can flag the conflict and give the author a chance to review the newer copy.
 
 > **[Look directly at the camera]**
 >
@@ -166,7 +186,7 @@ For polymorphism, Entity Framework calls our AppDb version of OnModelCreating. T
 
 ## Adriel M. Magalona
 
-### 07:05 · Slide 16
+### 09:50 · Slide 16
 
 *Show the QR code for eight seconds while speaking. Open the live homepage in a guest window.*
 
@@ -176,7 +196,7 @@ For polymorphism, Entity Framework calls our AppDb version of OnModelCreating. T
 
 I’ll start with Dean’s example. We’re preparing a Grade 7 science lesson on forces and motion for 55 students. We have no laboratory, so our first decision is whether we can run the activity with ordinary classroom materials.
 
-### 07:35 · Slide 16
+### 10:24 · Slide 16
 
 *Explore the Staffroom → Research & Resources. Apply Science, then Central Luzon. Pause after each change. Search for “bottle caps” and open Zero-lab physics.*
 
@@ -184,9 +204,9 @@ I’ll open the resource library as a guest. Here’s the full list. I’ll choo
 
 Let’s search for bottle caps. Here’s an activity called Zero-lab physics. Before we open the document, look at what the author has included.
 
-The grade level matches our class. The activity works offline, uses local materials, and is suitable for a large class. The summary lists bottle caps, rubber bands, and string. We can already decide whether the supplies are within reach.
+The grade level matches our class. The activity works offline, uses local materials, and is suitable for a large class. The summary mentions bottle caps and rubber bands. I’ll check the full materials list in the attachment before deciding how much to prepare.
 
-### 08:30 · Slide 17
+### 11:30 · Slide 17
 
 *Show Sign in to download. Select 1-Click Demo Sign-In inside the lesson. Point to the account banner. Reopen the lesson if needed.*
 
@@ -196,17 +216,25 @@ I’ll use the demo teacher account. The banner now identifies the account I’m
 
 Let’s return to the same lesson. We now have two options, Preview document and Download document. The published description was available in both views. The file handler required a signed-in user. That’s the additional access check Sean described.
 
-### 09:30 · Slide 17
+### 12:32 · Slide 17
 
-*Open Preview document. Point to the procedure, then close the preview. Use the bookmark only if the lesson is unsaved. Open Saved resources, refresh, and reopen the collection.*
+*Open Preview document. Show Materials per group of 5.*
 
-I’ll preview the document so we can see the procedure. If I divide 55 students into groups of five, I’ll need eleven sets of materials. This is where I’d check what each group needs before preparing the supplies.
+The preview lists materials for groups of five. For 55 students, we’ll need eleven sets.
+
+Here’s the list for one group. It calls for three bottle caps, one rubber band, a ruler, masking tape, and a notebook. For our class, that works out to thirty-three bottle caps and eleven rubber bands. We can now check the supplies we have against a specific list.
+
+*Scroll to Investigation Steps. Hold the three measurements on screen, then point to the exit ticket.*
+
+Each group compares how far a cap travels when the rubber band is stretched two, four, and six centimeters. They repeat the trials with two caps stacked together. The final question asks what happened to the distance when the mass changed. I’ll come back to that question when we open the discussion.
+
+*Close the preview. Point to Download document. Bookmark only if unsaved. Show Saved resources, refresh, and reopen the collection.*
 
 I can download a copy in advance if the classroom has limited internet access. I can also keep the lesson in a collection. Here it is under Saved resources.
 
 I’ll refresh the page and open the collection again. The lesson is still there. The collection belongs to the teacher’s account, so the teacher can return to it later.
 
-### 10:30 · Slide 18
+### 14:20 · Slide 18
 
 *Open Share a resource. Enter “Force and Motion — Exit Ticket”. Point to requirements, attachment and draft controls. Close without saving or publishing on the shared account. Show My contributions.*
 
@@ -218,7 +246,9 @@ The form accepts PDF, DOCX, and plain text files. I can keep unfinished work in 
 
 I’ll close this example and open My contributions. This is where authors manage their uploads. If I revise a published lesson, the existing copy remains available to readers while I work on the draft.
 
-### 11:50 · Slide 19
+Saving a colleague’s resource gives me a reference to their published file. Only the author can revise it. That’s the ownership rule Harvey tested.
+
+### 16:00 · Slide 19
 
 *Open Search everything, enter “bottle caps” and show the result. Close search. Open Regional Map and select Central Luzon. Switch from Resources to Discussions to Educators.*
 
@@ -230,7 +260,7 @@ Under Resources, we can see our physics activity. I’ll switch to Discussions. 
 
 These are sample records. As Timothy explained, the figures describe activity on GuroUP. They don’t tell us how much support a school needs.
 
-### 13:04 · Slide 20
+### 17:25 · Slide 20
 
 *Open Community Forums → Solved. Open “Best low-print formative checks for 55-student sections?” Show the resource link, both replies, Helpful answer, Upvote and Follow. Pause for the audience to compare the replies.*
 
@@ -240,9 +270,15 @@ The Solved filter shows questions with a helpful answer. This discussion links b
 
 One teacher suggests checking a few notebooks each day until everyone has received feedback. Another suggests writing a multiple-choice question on the board. Students respond together by holding up one to four fingers.
 
-Which approach would you choose with two minutes left?
+> **[Look directly at the camera]**
+>
+> With two minutes left, which would you choose for this class, a notebook check or a quick vote? What would your choice tell you?
+
+*Pause for five seconds. For a live delivery, acknowledge one short response. Return to the two answers.*
 
 A quick vote would help me identify a concept to revisit. To understand how individual students reached their answers, I’d review their notebooks.
+
+For the bottle-cap activity, I’d ask whether the stacked caps traveled farther, less far, or the same distance in each group’s trials. Then I’d ask each group to explain its result in writing.
 
 Teachers can upvote the discussion. The person who asked the question chooses the helpful answer. Following the thread also gives me an in-app notification when someone replies.
 
@@ -252,15 +288,15 @@ Teachers can upvote the discussion. The person who asked the question chooses th
 
 ## Dean James G. Salvacion
 
-### 14:34 · Slide 21
+### 19:10 · Slide 21
 
 *Return to Dean, then hold the closing QR code through the invitation. Begin open Q&A after the timed presentation.*
 
 > **[Look directly at the camera]**
 >
-> We welcome your questions. Is there a feature you’d like us to revisit?
+> We welcome your questions. Which part of the application would you like us to revisit during the discussion?
 
-Consider what the next teacher will find alongside that lesson.
+We began with a teacher preparing for 55 students without a laboratory. We now have a list of supplies for eleven groups, a procedure they can follow, and two ways to check what they learned. Both suggestions will still be available when another teacher opens the discussion.
 
 > **[Look directly at the camera]**
 >
