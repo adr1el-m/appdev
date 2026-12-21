@@ -9,8 +9,8 @@
     }
   };
   let saved = null;
-  try { saved = localStorage.getItem(key); } catch {}
-  apply(saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+  try { saved = localStorage.getItem(key) || localStorage.getItem("guroup.theme"); } catch {}
+  apply(saved === "dark");
 
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
