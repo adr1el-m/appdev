@@ -357,6 +357,49 @@ public static class Bootstrap
 
                 // Upgrade any existing generic demo upload if present
                 var legacyDemoUpload = await db.Resources.FirstOrDefaultAsync(r => r.OwnerId == demoAccount.Id && r.Title == "Classroom observation worksheet");
+                // Include the original public walkthrough on a new demo volume, without copying local accounts.
+                var walkthrough = Path.Combine(contentRoot, "classroom-walkthrough.pdf");
+                const string walkthroughId = "83a76b119d344876852ed3336d6ce1dd";
+                if (legacyDemoUpload is null && File.Exists(walkthrough) && !await db.Resources.AnyAsync(r => r.Id == walkthroughId))
+                {
+                    var file = new FileAsset
+                    {
+                        OwnerId = demoAccount.Id, OriginalName = Path.GetFileName(walkthrough),
+                        StorageName = Guid.NewGuid().ToString("N") + ".pdf",
+                        ContentType = "application/pdf", Format = "PDF", Size = new FileInfo(walkthrough).Length
+                    };
+                    File.Copy(walkthrough, Path.Combine(paths.Files, file.StorageName));
+                    db.Files.Add(file);
+                    legacyDemoUpload = new Resource
+                    {
+                        Id = walkthroughId, OwnerId = demoAccount.Id, FileId = file.Id,
+                        Author = "Elena Bautista", Status = "Published",
+                        CreatedAt = now.AddDays(-30), UpdatedAt = now.AddDays(-30)
+                    };
+                    db.Resources.Add(legacyDemoUpload);
+                    const string questionId = "0cb5c1116c754627a1eb9139353e1eed";
+                    db.Topics.Add(new Topic
+                    {
+                        Id = questionId, ResourceId = walkthroughId, Author = legacyDemoUpload.Author,
+                        OwnerId = demoAccount.Id, Region = "NCR", Tags = "science, offline",
+                        Title = "How can we fit this activity into a 40-minute class?",
+                        Body = "Demonstration question: How would you divide observation and discussion time for a large Grade 7 class?",
+                        CreatedAt = now.AddDays(-30), UpdatedAt = now.AddDays(-30),
+                        Replies = [new Reply
+                        {
+                            Id = "74854d481ba1475786bbe1315f2fe328", TopicId = questionId,
+                            Author = legacyDemoUpload.Author, OwnerId = demoAccount.Id, CreatedAt = now.AddDays(-30),
+                            Body = "Demonstration reply: allow 5 minutes for setup, 15 for observations, 10 for pair comparisons, and 10 for class discussion."
+                        }]
+                    });
+                    if (t1 is not null && !await db.Replies.AnyAsync(x => x.Id == "af8822030a8246f7a48a2a5104101f05"))
+                        db.Replies.Add(new Reply
+                        {
+                            Id = "af8822030a8246f7a48a2a5104101f05", TopicId = t1.Id,
+                            Author = "Alex Rivera", CreatedAt = now.AddDays(-30),
+                            Body = "Demo validation, 21 November: printed observation cards can support an offline comparison activity."
+                        });
+                }
                 if (legacyDemoUpload is not null)
                 {
                     legacyDemoUpload.Title = "Classroom observation & peer-coaching note sheet";
