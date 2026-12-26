@@ -47,6 +47,8 @@ builder.Services.AddRateLimiter(o =>
     o.AddPolicy("auth", context => RateLimitPartition.GetFixedWindowLimiter(context.Connection.RemoteIpAddress?.ToString() ?? "local", _ => new FixedWindowRateLimiterOptions { PermitLimit = 30, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
 });
 var app = builder.Build();
+if (Environment.GetEnvironmentVariable("RAILWAY_SERVICE_ID") is not null)
+    app.UseCookiePolicy(new CookiePolicyOptions { Secure = CookieSecurePolicy.Always });
 app.Use(async (context, next) =>
 {
     try { await next(); }

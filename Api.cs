@@ -65,7 +65,12 @@ public static partial class Api
     static object TopicView(Topic t, HttpContext c, HashSet<string> follows, Dictionary<string, int>? votes = null, HashSet<string>? myVotes = null) => new { t.Id, t.OwnerId, t.ResourceId, t.Title, t.Body, t.Region, t.Author, t.Tags, t.IsHidden, t.CreatedAt, t.UpdatedAt, t.Revision, helpfulReplyId = t.Replies.Any(r => r.Id == t.HelpfulReplyId && !r.IsHidden) ? t.HelpfulReplyId : null, following = follows.Contains(t.Id), voteCount = votes?.GetValueOrDefault(t.Id) ?? 0, voted = myVotes?.Contains(t.Id) ?? false, canEdit = Owner(t.OwnerId, c), url = $"/discussions/{t.Id}", replies = t.Replies.Where(r => !r.IsHidden).OrderBy(r => r.CreatedAt).Select(r => new { r.Id, r.TopicId, r.OwnerId, r.Author, r.Body, r.CreatedAt, r.UpdatedAt, r.Revision, canEdit = Owner(r.OwnerId, c) }) };
     public static void Map(WebApplication app)
     {
-        app.MapGet("/api/health", () => Results.Ok(new { status = "ok", app = "GuroUP", storage = "SQLite", version = 2 }));
+        app.MapGet("/api/health", async (AppDb db) =>
+        {
+            await db.Imports.AsNoTracking().AnyAsync();
+            return Results.Ok(new { status = "ok", app = "GuroUP", storage = "SQLite", version = 2,
+                host = Environment.GetEnvironmentVariable("RAILWAY_SERVICE_ID") is null ? "local" : "railway" });
+        });
         app.MapGet("/api/options", () => Results.Ok(new { regions = Regions, resourceTypes = ResourceTypes, grades = Grades, licenses = Licenses, requirements = Requirements }));
         app.MapGet("/api/session", async (HttpContext c, IAntiforgery anti, UserManager<Account> users, AppDb db) =>
         {

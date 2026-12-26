@@ -1,0 +1,14 @@
+**
+!StarLink.csproj
+!/*.cs
+!Data/
+!Data/**/*.cs
+!Pages/
+!Pages/**/*.cshtml
+!wwwroot/
+!wwwroot/**
+!output/
+output/*
+!output/implementation-2026-11-22/
+output/implementation-2026-11-22/*
+!output/implementation-2026-11-22/classroom-walkthrough.pdf
